@@ -1,0 +1,74 @@
+==============================================================================
+WEATHER DATA CLEANING & PREPARATION REPORT (STAGE 3)
+==============================================================================
+Location           : Vijayawada, Andhra Pradesh, India
+Date Coverage      : 2025-01-01 to 2025-12-31
+Source Dataset     : C:\Users\uvdur\Downloads\WeatherProject\data\weather.csv
+Cleaned Dataset    : C:\Users\uvdur\Downloads\WeatherProject\data\weather_cleaned.csv
+
+1. DATASET SHAPE
+   - Original Shape : 365 rows x 8 columns
+   - Final Shape    : 365 rows x 8 columns
+
+2. MISSING VALUE ANALYSIS
+   - Total Missing Values Detected : 0
+   - Treatment                     : None required (0 missing values in all columns; no values fabricated).
+         column  missing_count  missing_percentage
+      date_time              0                 0.0
+    temperature              0                 0.0
+max_temperature              0                 0.0
+min_temperature              0                 0.0
+       humidity              0                 0.0
+ daily_rainfall              0                 0.0
+     wind_speed              0                 0.0
+ wind_direction              0                 0.0
+
+3. DUPLICATE ANALYSIS
+   - Duplicate Rows Detected (Daily)       : 0
+   - Duplicate Dates Detected (Daily)      : 0
+   - Duplicate Timestamps (Raw Hourly)     : 0
+   - Duplicate Records Removed             : 0
+
+4. DATA TYPE VALIDATION & CORRECTIONS
+   - Type Corrections Applied : ['date_time: str -> datetime64[us]']
+   - Conversion Errors        : None (0 errors)
+   - Final Column Dtypes      : {'date_time': 'datetime64[us]', 'temperature': 'float64', 'max_temperature': 'float64', 'min_temperature': 'float64', 'humidity': 'float64', 'daily_rainfall': 'float64', 'wind_speed': 'float64', 'wind_direction': 'float64'}
+
+5. OUTLIER DETECTION (IQR METHOD: [Q1 - 1.5*IQR, Q3 + 1.5*IQR])
+   Note: Valid extreme weather events (e.g., heavy rainfall, summer heat, strong wind)
+         are flagged for transparency and preserved without deletion.
+         column      q1      q3     iqr  lower_bound  upper_bound  lower_outlier_count  upper_outlier_count  total_outlier_count  outlier_percentage  min_observed  max_observed                                                                                                                                                                                 outlier_dates                                              action_taken
+    temperature 26.6958 30.3417  3.6458      21.2271      35.8104                    0                    0                    0                0.00       23.2625       34.6208                                                                                                                                                                                                                                    No outliers detected
+max_temperature 31.5000 36.5000  5.0000      24.0000      44.0000                    0                    0                    0                0.00       26.4000       41.2000                                                                                                                                                                                                                                    No outliers detected
+min_temperature 22.4000 26.3000  3.9000      16.5500      32.1500                    0                    0                    0                0.00       16.8000       30.2000                                                                                                                                                                                                                                    No outliers detected
+       humidity 63.8333 76.0000 12.1667      45.5833      94.2500                    2                    0                    2                0.55       38.9583       93.7917                                                                                                                                                                        2025-03-06; 2025-06-06 Flagged and preserved (valid extreme weather observation)
+ daily_rainfall  0.0000  3.3000  3.3000      -4.9500       8.2500                    0                   45                   45               12.33        0.0000       70.7000 2025-04-04; 2025-05-07; 2025-05-14; 2025-05-15; 2025-05-19; 2025-05-20; 2025-05-21; 2025-05-25; 2025-06-11; 2025-06-12; 2025-06-14; 2025-06-25; 2025-07-02; 2025-07-19; 2025-07-21 (+30 more) Flagged and preserved (valid extreme weather observation)
+     wind_speed  6.1667 11.1375  4.9708      -1.2896      18.5938                    0                    2                    2                0.55        3.3583       24.4792                                                                                                                                                                        2025-10-28; 2025-10-29 Flagged and preserved (valid extreme weather observation)
+
+6. WEATHER DOMAIN & DATE VALIDATION
+   - Weather Constraint Violations : {'humidity_below_0_or_above_100': 0, 'negative_daily_rainfall': 0, 'negative_wind_speed': 0, 'wind_direction_outside_0_360': 0, 'max_temp_below_min_temp': 0, 'avg_temp_outside_min_max': 0}
+   - Date Validation               : {'invalid_date_count': 0, 'non_2025_date_count': 0, 'is_chronologically_sorted': True, 'duplicate_date_count': 0, 'expected_day_count': 365, 'actual_day_count': 365, 'missing_dates_count': 0, 'missing_dates': []}
+
+7. CLEANING OPERATIONS PERFORMED
+   1. Loaded data/weather.csv read-only without modifying raw files.
+   2. Checked missing values across all 8 columns (0 missing values found; no imputation needed).
+   3. Checked duplicate rows/dates (detected 0 rows, 0 dates; removed 0).
+   4. Converted 'date_time' to datetime64 and validated all 7 numeric columns as float64.
+   5. Sorted dataset chronologically by 'date_time'.
+   6. Detected potential outliers using the IQR rule (1.5 * IQR) and preserved valid weather extremes.
+   7. Validated physical weather bounds and complete 365-day 2025 calendar coverage.
+
+8. DESCRIPTIVE STATISTICS (CLEANED DATASET)
+       temperature  max_temperature  min_temperature  humidity  daily_rainfall  wind_speed  wind_direction
+count     365.0000         365.0000         365.0000  365.0000        365.0000    365.0000        365.0000
+mean       28.5535          33.9186          24.2992   69.5009          3.3088      8.8865        174.8585
+std         2.6050           3.1375           2.8743    9.5913          7.8461      3.2995         85.4280
+min        23.2625          26.4000          16.8000   38.9583          0.0000      3.3583          0.9709
+25%        26.6958          31.5000          22.4000   63.8333          0.0000      6.1667         91.9125
+50%        28.4958          33.7000          24.9000   67.6667          0.1000      8.4417        166.8358
+75%        30.3417          36.5000          26.3000   76.0000          3.3000     11.1375        256.0688
+max        34.6208          41.2000          30.2000   93.7917         70.7000     24.4792        358.3255
+
+9. FINAL VALIDATION STATUS
+   - Status : PASSED - All quality and domain validation checks succeeded.
+==============================================================================

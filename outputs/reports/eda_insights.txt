@@ -1,0 +1,57 @@
+==============================================================================
+EXPLORATORY DATA ANALYSIS & STORYTELLING REPORT (2025)
+Location: Vijayawada, Andhra Pradesh, India | Source: Open-Meteo Archive
+==============================================================================
+
+1. WHAT THE WEATHER DATASET TELLS US
+   This dataset contains all 365 daily weather observations for Vijayawada in 2025 (January 1 to December 31), aggregated from 8,760 verified hourly measurements with zero missing dates or missing values. Overall, 2025 shows a warm tropical climate with an annual mean temperature of 28.55°C, an average relative humidity of 69.50%, total annual rainfall of 1207.70 mm, and an average wind speed of 8.89 km/h.
+
+2. TEMPERATURE BEHAVIOUR THROUGHOUT THE YEAR
+   - Annual average temperature: 28.55°C (std dev = 2.60°C).
+   - Highest recorded daily maximum temperature: 41.20°C on 2025-05-13.
+   - Lowest recorded daily minimum temperature: 16.80°C on 2025-12-12.
+   - Hottest month by average temperature: June (31.43°C); coolest month: December (24.40°C).
+   - On average, daily temperatures swung by 9.62°C between daytime highs and nighttime lows. Temperatures rise steeply from February into the hot pre-monsoon peak around April-May, moderate once monsoon rains and cloudiness arrive, and cool gradually through November and December.
+
+3. HUMIDITY BEHAVIOUR
+   - Annual average humidity: 69.50% (std dev = 9.59%).
+   - Range: from a dry low of 38.96% on 2025-03-06 to a humid high of 93.79% on 2025-10-13.
+   - Most humid month: October (82.86%); least humid month: June (61.73%).
+   - Temperature and humidity show a Pearson correlation of -0.4339 (moderate negative): hot dry pre-monsoon days tend to be less humid, while rainy monsoon and post-monsoon days combine cooler air with higher moisture.
+
+4. RAINFALL PATTERNS
+   - Using a transparent definition of rainy day = daily_rainfall > 0.0 mm, 2025 had 193 rainy days and 172 dry days.
+   - Total 2025 rainfall: 1207.70 mm, averaging 3.31 mm across all 365 days (or 6.26 mm on rainy days only).
+   - Wettest month: October (293.50 mm); driest month: January (0.00 mm).
+   - Wettest single day: 70.70 mm on 2025-08-13. Rainfall is strongly right-skewed: most days have little or no rain, while a smaller number of heavy monsoon/cyclone-period rain days account for a large share of the annual total.
+
+5. WIND SPEED PATTERNS
+   - Annual average wind speed: 8.89 km/h (std dev = 3.30 km/h), ranging from 3.36 km/h (2025-11-11) to 24.48 km/h (2025-10-28).
+   - Windiest month: July (12.69 km/h); least windy month: February (6.66 km/h).
+   - Wind direction is circular (0° = 360° North). Using circular statistics, the annual circular mean wind direction is 170.81° with resultant vector length R_bar = 0.1954 (indicating directional shifts across seasons).
+
+6. MONTHLY AND SEASONAL DIFFERENCES
+   Broad Indian seasonal groupings for 2025 (single-year snapshot only):
+   - Winter (Jan-Feb): 59 days | Avg Temp = 26.46°C (Min 18.10°C, Max 37.50°C) | Avg Humidity = 66.32% | Total Rainfall = 0.40 mm (3 rainy days) | Avg Wind = 6.91 km/h
+   - Pre-monsoon (Mar-May): 92 days | Avg Temp = 30.85°C (Min 22.30°C, Max 41.20°C) | Avg Humidity = 65.41% | Total Rainfall = 186.10 mm (48 rainy days) | Avg Wind = 8.57 km/h
+   - Southwest monsoon (Jun-Sep): 122 days | Avg Temp = 29.63°C (Min 23.50°C, Max 39.60°C) | Avg Humidity = 71.21% | Total Rainfall = 690.90 mm (98 rainy days) | Avg Wind = 10.78 km/h
+   - Post-monsoon (Oct-Dec): 92 days | Avg Temp = 26.17°C (Min 16.80°C, Max 35.20°C) | Avg Humidity = 73.36% | Total Rainfall = 330.30 mm (44 rainy days) | Avg Wind = 7.96 km/h
+
+7. IMPORTANT CORRELATIONS (CORRELATION DOES NOT PROVE CAUSATION)
+   - temperature vs humidity: Pearson r = -0.4339, Spearman rho = -0.4418 (moderate negative).
+   - temperature vs daily_rainfall: Pearson r = -0.1216, Spearman rho = +0.0759 (very weak / negligible).
+   - temperature vs wind_speed: Pearson r = +0.1948, Spearman rho = +0.2223 (very weak / negligible).
+   - humidity vs daily_rainfall: Pearson r = +0.5413, Spearman rho = +0.6488 (moderate positive).
+   - humidity vs wind_speed: Pearson r = +0.0181, Spearman rho = -0.0283 (very weak / negligible).
+   - daily_rainfall vs wind_speed: Pearson r = +0.2009, Spearman rho = +0.1859 (weak positive).
+   Note: wind_direction was excluded from linear Pearson/Spearman matrices because circular angles wrap around 0°/360°.
+
+8. UNUSUAL WEATHER OBSERVATIONS (PRESERVED VALID EXTREMES)
+   - Top 3 wettest days: 2025-08-13 (70.70 mm), 2025-08-27 (57.50 mm), 2025-10-29 (49.70 mm)
+   - Top 3 windiest days: 2025-10-28 (24.48 km/h), 2025-10-29 (19.72 km/h), 2025-08-18 (18.58 km/h)
+   - Top 3 lowest-humidity days: 2025-03-06 (38.96%), 2025-06-06 (44.71%), 2025-02-04 (45.79%)
+
+9. IMPORTANT FINDINGS AND LIMITATIONS
+   - Findings: Vijayawada's 2025 weather follows a clear seasonal cycle—dry and cooler winter months (Jan-Feb), intense heat in pre-monsoon (Mar-May), sustained rain and higher winds in Southwest monsoon (Jun-Sep), and significant post-monsoon rainfall/wind events in Oct-Dec before cooling down.
+   - Limitations: (1) This analysis covers only one calendar year (2025), so multi-year climate norms or El Nino/La Nina cycles cannot be generalized from one year alone. (2) Seasonal groupings are broad meteorological buckets rather than rigid boundaries. (3) Correlations describe statistical co-movement in 2025, not direct cause-and-effect. (4) Open-Meteo Archive data comes from gridded reanalysis (~0.1°-0.25° grid cell) rather than a single physical rain gauge.
+==============================================================================

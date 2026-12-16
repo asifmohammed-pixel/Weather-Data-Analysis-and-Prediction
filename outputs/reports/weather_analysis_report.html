@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijayawada Weather Data Analysis and Prediction (2025)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      background: #f8fafc;
+    }
+    .cover {
+      background: linear-gradient(135deg, #16324f, #1f4e78);
+      color: #ffffff;
+      padding: 36px 32px;
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+    .cover h1 { margin: 0 0 10px; font-size: 2rem; }
+    .cover p { margin: 4px 0; color: #dbeafe; }
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      color: #16324f;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+    h3, h4 { color: #1e3a5f; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .kpi {
+      background: #f1f5f9;
+      border-left: 4px solid #1f4e78;
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+    .kpi strong { display: block; font-size: 1.25rem; color: #0f172a; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+    th { background: #e2e8f0; color: #0f172a; }
+    tr:nth-child(even) { background: #f8fafc; }
+    figure {
+      margin: 20px 0;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fcfcfd;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    figcaption { margin-top: 10px; font-size: 0.94rem; color: #334155; }
+    .warning {
+      background: #fff7ed;
+      border-left: 4px solid #ea580c;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <h1>1. Vijayawada Weather Data Analysis and Prediction</h1>
+    <p><strong>Study Period:</strong> 1 January 2025 – 31 December 2025 (365 daily records)</p>
+    <p><strong>Location:</strong> Vijayawada, Andhra Pradesh, India (Lat 16.5062, Lon 80.648, Elevation 49.0 m)</p>
+    <p><strong>Project Overview:</strong> End-to-end weather data collection, cleaning, exploratory &amp; statistical analysis, interactive graph navigation, and leakage-free machine learning evaluation.</p>
+  </header>
+
+  <section>
+    <h2>2. Introduction</h2>
+    <p>Weather patterns govern agriculture, water supply planning, thermal comfort, and extreme-weather preparedness. This project transforms verified 2025 hourly weather observations for Vijayawada into cleaned daily records, visual storytelling, statistical insights, and honest machine learning diagnostics suitable for academic review.</p>
+    <ul>
+      <li>Collect and preserve real historical weather data from the Open-Meteo Archive API.</li>
+      <li>Clean and validate daily observations without inventing values or discarding genuine weather extremes.</li>
+      <li>Explore monthly and seasonal behavior across temperature, humidity, rainfall, and wind speed.</li>
+      <li>Evaluate leakage-free regression models chronologically and communicate limitations transparently.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Dataset Description &amp; Data Preparation</h2>
+    <p><strong>Source:</strong> Open-Meteo Historical Weather Archive API (<code>timezone=Asia/Kolkata</code>), aggregated from 8,760 hourly records into 365 daily records across 8 columns.</p>
+    <p><strong>Cleaning Summary:</strong> 0 missing values, 0 duplicate rows or dates, 0 type conversion errors, and 0 physical domain violations. IQR-flagged extremes (2 low-humidity days, 45 heavy-rainfall days up to 70.7 mm, and 2 windy days up to 24.48 km/h) were preserved.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><span>Annual Avg Temperature</span><strong>28.55 °C</strong><span>Range: 16.8 to 41.2 °C</span></div>
+      <div class="kpi"><span>Annual Avg Humidity</span><strong>69.50%</strong><span>Range: 39.0% to 93.8%</span></div>
+      <div class="kpi"><span>Total 2025 Rainfall</span><strong>1207.7 mm</strong><span>193 rainy / 172 dry days</span></div>
+      <div class="kpi"><span>Annual Avg Wind Speed</span><strong>8.89 km/h</strong><span>Peak: 24.48 km/h (2025-10-28)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Exploratory Data Analysis &amp; Storytelling</h2>
+    <h3>Monthly Weather Summary (2025)</h3>
+    <div class="table-wrap"><table><thead><tr><th>month</th><th>month_name</th><th>days</th><th>average_temperature</th><th>max_temperature</th><th>min_temperature</th><th>average_humidity</th><th>total_rainfall</th><th>rainy_days</th><th>average_wind_speed</th></tr></thead><tbody><tr><td>1</td><td>January</td><td>31</td><td>24.9177</td><td>33.8</td><td>18.1</td><td>68.8401</td><td>0</td><td>0</td><td>7.1441</td></tr><tr><td>2</td><td>February</td><td>28</td><td>28.1743</td><td>37.5</td><td>19.9</td><td>63.5268</td><td>0.4</td><td>3</td><td>6.661</td></tr><tr><td>3</td><td>March</td><td>31</td><td>30.1233</td><td>40.8</td><td>22.3</td><td>62.3306</td><td>5.1</td><td>6</td><td>8.6888</td></tr><tr><td>4</td><td>April</td><td>30</td><td>31.3979</td><td>40.9</td><td>23.6</td><td>64.8903</td><td>31</td><td>18</td><td>8.8581</td></tr><tr><td>5</td><td>May</td><td>31</td><td>31.0571</td><td>41.2</td><td>25.3</td><td>69.0054</td><td>150</td><td>24</td><td>8.1648</td></tr><tr><td>6</td><td>June</td><td>30</td><td>31.4349</td><td>39.6</td><td>24.9</td><td>61.7333</td><td>89.7</td><td>19</td><td>11.1907</td></tr><tr><td>7</td><td>July</td><td>31</td><td>29.9103</td><td>37.8</td><td>24.7</td><td>68.6223</td><td>136.1</td><td>25</td><td>12.6887</td></tr><tr><td>8</td><td>August</td><td>31</td><td>28.9048</td><td>36.8</td><td>24</td><td>74.7849</td><td>251.7</td><td>28</td><td>10.2638</td></tr><tr><td>9</td><td>September</td><td>30</td><td>28.2724</td><td>35.3</td><td>23.5</td><td>79.6611</td><td>213.4</td><td>26</td><td>8.9169</td></tr><tr><td>10</td><td>October</td><td>31</td><td>27.1816</td><td>35.2</td><td>21.6</td><td>82.8575</td><td>293.5</td><td>30</td><td>9.1355</td></tr><tr><td>11</td><td>November</td><td>30</td><td>26.9594</td><td>34.3</td><td>20</td><td>67.9986</td><td>28.2</td><td>10</td><td>7.8678</td></tr><tr><td>12</td><td>December</td><td>31</td><td>24.3953</td><td>32.3</td><td>16.8</td><td>69.0618</td><td>8.6</td><td>4</td><td>6.8844</td></tr></tbody></table></div>
+    <h3>Seasonal Weather Summary (Broad 2025 Indian Groupings — Single-Year Snapshot)</h3>
+    <div class="table-wrap"><table><thead><tr><th>season</th><th>days</th><th>average_temperature</th><th>max_temperature</th><th>min_temperature</th><th>average_humidity</th><th>total_rainfall</th><th>rainy_days</th><th>average_wind_speed</th></tr></thead><tbody><tr><td>Winter (Jan-Feb)</td><td>59</td><td>26.4632</td><td>37.5</td><td>18.1</td><td>66.3185</td><td>0.4</td><td>3</td><td>6.9148</td></tr><tr><td>Pre-monsoon (Mar-May)</td><td>92</td><td>30.8536</td><td>41.2</td><td>22.3</td><td>65.4144</td><td>186.1</td><td>48</td><td>8.5674</td></tr><tr><td>Southwest monsoon (Jun-Sep)</td><td>122</td><td>29.6269</td><td>39.6</td><td>23.5</td><td>71.2087</td><td>690.9</td><td>98</td><td>10.7767</td></tr><tr><td>Post-monsoon (Oct-Dec)</td><td>92</td><td>26.1703</td><td>35.2</td><td>16.8</td><td>73.3637</td><td>330.3</td><td>44</td><td>7.9636</td></tr></tbody></table></div>
+
+    <figure>
+      <img src="../graphs/temperature_analysis.png" alt="Temperature Analysis" />
+      <figcaption><strong>Chart 1 — Temperature Analysis:</strong> Displays daily average, max, and min temperatures with the 28.55 °C annual mean line. Heat peaks in May (41.2 °C max) and June (31.43 °C avg) before cooling to December (24.40 °C avg; 16.8 °C min on 2025-12-12), illustrating how monsoon clouds narrow daily swings.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../graphs/humidity_analysis.png" alt="Humidity Analysis" />
+      <figcaption><strong>Chart 2 — Humidity Analysis:</strong> Shows daily relative humidity, its distribution, and its negative linear relationship with temperature (Pearson r = -0.4339). Humidity dips lowest in June (61.73%) and peaks in October (82.86%), explaining dry pre-monsoon heat versus muggy monsoon/post-monsoon conditions.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../graphs/rainfall_analysis.png" alt="Rainfall Analysis" />
+      <figcaption><strong>Chart 3 — Rainfall Analysis:</strong> Highlights daily rainfall bars (heavy days &gt; 8.25 mm in red), monthly totals, and the right-skewed distribution. October led with 293.5 mm while January recorded 0.0 mm, showing why episodic heavy rain events (up to 70.7 mm on 2025-08-13) dominate annual totals.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../graphs/wind_speed_analysis.png" alt="Wind Speed Analysis" />
+      <figcaption><strong>Chart 4 — Wind Speed Analysis:</strong> Tracks daily wind speed, distribution, and relationship with temperature/humidity. Winds peak in July (12.69 km/h avg) and calm in February (6.66 km/h avg), with a single-day peak of 24.48 km/h on 2025-10-28.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Statistical Analysis</h2>
+    <h3>Descriptive Statistics</h3>
+    <div class="table-wrap"><table><thead><tr><th>variable</th><th>mean</th><th>median</th><th>mode</th><th>min</th><th>max</th><th>std_dev</th><th>iqr</th><th>skewness</th></tr></thead><tbody><tr><td>temperature</td><td>28.5535</td><td>28.4958</td><td>24.6875</td><td>23.2625</td><td>34.6208</td><td>2.605</td><td>3.6458</td><td>-0.034</td></tr><tr><td>max_temperature</td><td>33.9186</td><td>33.7</td><td>32.3</td><td>26.4</td><td>41.2</td><td>3.1375</td><td>5</td><td>0.128</td></tr><tr><td>min_temperature</td><td>24.2992</td><td>24.9</td><td>25.3</td><td>16.8</td><td>30.2</td><td>2.8743</td><td>3.9</td><td>-0.511</td></tr><tr><td>humidity</td><td>69.5009</td><td>67.6667</td><td>65.5</td><td>38.9583</td><td>93.7917</td><td>9.5913</td><td>12.1667</td><td>0.1913</td></tr><tr><td>daily_rainfall</td><td>3.3088</td><td>0.1</td><td>0</td><td>0</td><td>70.7</td><td>7.8461</td><td>3.3</td><td>4.568</td></tr><tr><td>wind_speed</td><td>8.8865</td><td>8.4417</td><td>5.1042</td><td>3.3583</td><td>24.4792</td><td>3.2995</td><td>4.9708</td><td>0.8206</td></tr><tr><td>wind_direction</td><td>174.8585</td><td>166.8358</td><td>36.5</td><td>0.9709</td><td>358.3255</td><td>85.428</td><td>164.1563</td><td>0.0454</td></tr></tbody></table></div>
+    <p><em>Circular note:</em> <code>wind_direction</code> has a circular mean of 170.81° (<code>R_bar = 0.1954</code>) and is excluded from ordinary linear correlation matrices.</p>
+    <h3>Pearson Correlation Matrix</h3>
+    <div class="table-wrap"><table><thead><tr><th>variable</th><th>temperature</th><th>max_temperature</th><th>min_temperature</th><th>humidity</th><th>daily_rainfall</th><th>wind_speed</th></tr></thead><tbody><tr><td>temperature</td><td>1</td><td>0.8536</td><td>0.8758</td><td>-0.4339</td><td>-0.1216</td><td>0.1948</td></tr><tr><td>max_temperature</td><td>0.8536</td><td>1</td><td>0.5353</td><td>-0.6233</td><td>-0.3164</td><td>-0.0811</td></tr><tr><td>min_temperature</td><td>0.8758</td><td>0.5353</td><td>1</td><td>-0.0695</td><td>0.1071</td><td>0.4032</td></tr><tr><td>humidity</td><td>-0.4339</td><td>-0.6233</td><td>-0.0695</td><td>1</td><td>0.5413</td><td>0.0181</td></tr><tr><td>daily_rainfall</td><td>-0.1216</td><td>-0.3164</td><td>0.1071</td><td>0.5413</td><td>1</td><td>0.2009</td></tr><tr><td>wind_speed</td><td>0.1948</td><td>-0.0811</td><td>0.4032</td><td>0.0181</td><td>0.2009</td><td>1</td></tr></tbody></table></div>
+    <h3>Spearman Rank Correlation Matrix</h3>
+    <div class="table-wrap"><table><thead><tr><th>variable</th><th>temperature</th><th>max_temperature</th><th>min_temperature</th><th>humidity</th><th>daily_rainfall</th><th>wind_speed</th></tr></thead><tbody><tr><td>temperature</td><td>1</td><td>0.8727</td><td>0.8603</td><td>-0.4418</td><td>0.0759</td><td>0.2223</td></tr><tr><td>max_temperature</td><td>0.8727</td><td>1</td><td>0.5585</td><td>-0.5901</td><td>-0.1924</td><td>-0.0154</td></tr><tr><td>min_temperature</td><td>0.8603</td><td>0.5585</td><td>1</td><td>-0.1239</td><td>0.3625</td><td>0.401</td></tr><tr><td>humidity</td><td>-0.4418</td><td>-0.5901</td><td>-0.1239</td><td>1</td><td>0.6488</td><td>-0.0283</td></tr><tr><td>daily_rainfall</td><td>0.0759</td><td>-0.1924</td><td>0.3625</td><td>0.6488</td><td>1</td><td>0.1859</td></tr><tr><td>wind_speed</td><td>0.2223</td><td>-0.0154</td><td>0.401</td><td>-0.0283</td><td>0.1859</td><td>1</td></tr></tbody></table></div>
+    <p><strong>Key Caution:</strong> Correlation does not establish causation. Shared monsoon/seasonal cycles drive co-movement between humidity and rainfall (r = +0.5413) and inverse co-movement between temperature and humidity (r = -0.4339).</p>
+  </section>
+
+  <section>
+    <h2>6. Machine Learning Evaluation</h2>
+    <p>Models predicted daily average <code>temperature</code> using 7 leakage-free features (<code>humidity</code>, <code>daily_rainfall</code>, <code>wind_speed</code>, <code>wind_dir_sin</code>, <code>wind_dir_cos</code>, <code>month_sin</code>, <code>month_cos</code>), excluding same-day <code>max_temperature</code> and <code>min_temperature</code>. Chronological split: 292 training days (2025-01-01 to 2025-10-19) and 73 testing days (2025-10-20 to 2025-12-31). These same-day atmospheric models are diagnostic cross-variable estimators, not advance forecasts.</p>
+    <div class="table-wrap"><table><thead><tr><th>model</th><th>train_mae</th><th>train_rmse</th><th>train_r2</th><th>test_mae</th><th>test_mse</th><th>test_rmse</th><th>test_r2</th></tr></thead><tbody><tr><td>Decision Tree Regressor</td><td>0.5486</td><td>0.7366</td><td>0.8999</td><td>1.2165</td><td>2.1975</td><td>1.4824</td><td>-0.0039</td></tr><tr><td>Random Forest Regressor</td><td>0.3524</td><td>0.4606</td><td>0.9609</td><td>1.1718</td><td>2.3254</td><td>1.5249</td><td>-0.0624</td></tr><tr><td>Linear Regression</td><td>0.8915</td><td>1.0875</td><td>0.7818</td><td>1.6034</td><td>3.3561</td><td>1.832</td><td>-0.5332</td></tr></tbody></table></div>
+    <div class="warning">
+      <strong>Forecasting Limitation Warning:</strong> Decision Tree Regressor achieved the lowest Test RMSE (1.4824 °C, Test R² = -0.0039), while Random Forest Regressor had the lowest Test MAE (1.1718 °C). Because a 1-year split contains zero November/December training examples, Test R² stays near/below zero. One year of daily data does not establish reliable long-term forecasting ability.
+    </div>
+    <figure>
+      <img src="../model_results/actual_vs_predicted_temperature.png" alt="Actual vs Predicted Temperature" />
+      <figcaption><strong>ML Chart 1 — Actual vs. Predicted Temperature:</strong> Compares model estimates against actual test temperatures from Oct 20 to Dec 31, 2025.</figcaption>
+    </figure>
+    <figure>
+      <img src="../model_results/model_performance_comparison.png" alt="Model Performance Comparison" />
+      <figcaption><strong>ML Chart 2 — Model Performance Comparison:</strong> Compares Test MAE, RMSE, and R² across Decision Tree, Random Forest, and Linear Regression.</figcaption>
+    </figure>
+    <figure>
+      <img src="../model_results/prediction_residuals.png" alt="Prediction Residuals" />
+      <figcaption><strong>ML Chart 3 — Prediction Residuals:</strong> Shows error trends over late 2025 and the Decision Tree residual distribution.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>7. Important Findings</h2>
+    <ul>
+      <li><strong>Measured Result — Seasonal Heat Peak &amp; Cooling:</strong> Mean temperature was 28.55 °C; May reached 41.2 °C max, June averaged 31.43 °C, and December cooled to 24.40 °C avg (16.8 °C min).</li>
+      <li><strong>Measured Result — Bimodal Monsoon &amp; October Rainfall Peak:</strong> Total rainfall was 1207.7 mm across 193 rainy days, peaking in October (293.5 mm) and reaching 70.7 mm on 2025-08-13.</li>
+      <li><strong>Interpretation:</strong> Preserving statistical outliers retained critical storm days, while chronological ML evaluation confirmed that multi-year records are essential before attempting future forecasting.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Conclusion &amp; 9. Future Scope</h2>
+    <p><strong>Conclusion:</strong> The project successfully built a clean, reproducible weather analytics and reporting workflow for Vijayawada (2025), uniting EDA, circular wind statistics, interactive single-graph visualization, and honest ML diagnostics.</p>
+    <p><strong>Future Scope:</strong> Collect multi-year historical data (5–10+ years), engineer lagged prior-day features for genuine advance forecasting, evaluate additional models only on rolling multi-year cross-validation, and incorporate atmospheric pressure, solar radiation, and cloud cover.</p>
+  </section>
+</body>
+</html>

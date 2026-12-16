@@ -1,0 +1,7 @@
+variable,temperature,max_temperature,min_temperature,humidity,daily_rainfall,wind_speed
+temperature,1.0,0.8727,0.8603,-0.4418,0.0759,0.2223
+max_temperature,0.8727,1.0,0.5585,-0.5901,-0.1924,-0.0154
+min_temperature,0.8603,0.5585,1.0,-0.1239,0.3625,0.401
+humidity,-0.4418,-0.5901,-0.1239,1.0,0.6488,-0.0283
+daily_rainfall,0.0759,-0.1924,0.3625,0.6488,1.0,0.1859
+wind_speed,0.2223,-0.0154,0.401,-0.0283,0.1859,1.0

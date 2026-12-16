@@ -1,0 +1,5 @@
+season,days,average_temperature,max_temperature,min_temperature,average_humidity,total_rainfall,rainy_days,average_wind_speed
+Winter (Jan-Feb),59,26.4632,37.5,18.1,66.3185,0.4,3,6.9148
+Pre-monsoon (Mar-May),92,30.8536,41.2,22.3,65.4144,186.1,48,8.5674
+Southwest monsoon (Jun-Sep),122,29.6269,39.6,23.5,71.2087,690.9,98,10.7767
+Post-monsoon (Oct-Dec),92,26.1703,35.2,16.8,73.3637,330.3,44,7.9636

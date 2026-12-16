@@ -1,0 +1,25 @@
+==============================================================================
+STAGE 8: JUPYTER NOTEBOOK VALIDATION REPORT
+==============================================================================
+Notebook Path       : C:\Users\uvdur\Downloads\WeatherProject\notebooks\weather_analysis.ipynb
+Dataset Used        : C:\Users\uvdur\Downloads\WeatherProject\data\weather_cleaned.csv (365 rows x 8 columns)
+JSON Validation     : PASSED (nbformat v4 schema validated)
+
+CELL & EXECUTION SUMMARY
+- Markdown Cells    : 12
+- Code Cells        : 11 (execution_count = 1..11)
+- Execution Result  : PASSED (all 11 code cells executed via nbclient / ipykernel python3)
+- Execution Errors  : 0
+- Rendered Charts   : 8 inline PNG outputs (5 EDA/correlation charts + 3 ML evaluation charts)
+
+ML EVALUATION COMPARISON VS STAGE 6 ARTIFACT (outputs/model_results/model_comparison.csv)
+- Max Numerical Difference : 0.000000 (exact match across all metrics and models)
+- Decision Tree Regressor  : Test MAE = 1.2165 °C | Test RMSE = 1.4824 °C | Test R² = -0.0039
+- Random Forest Regressor  : Test MAE = 1.1718 °C | Test RMSE = 1.5249 °C | Test R² = -0.0624
+- Linear Regression        : Test MAE = 1.6034 °C | Test RMSE = 1.8320 °C | Test R² = -0.5332
+
+ORIGINAL DATA & ARTIFACT INTEGRITY CONFIRMATION
+- data/weather.csv         SHA-256 : B4ADE819D9893A451B292D672E9E885B8DCBD9533BAC6A78285530307F575790 (UNCHANGED)
+- data/weather_cleaned.csv SHA-256 : B4ADE819D9893A451B292D672E9E885B8DCBD9533BAC6A78285530307F575790 (UNCHANGED)
+- Previous stage outputs in outputs/graphs/, outputs/reports/, and outputs/model_results/ were preserved untouched.
+==============================================================================

@@ -1,0 +1,28 @@
+==============================================================================
+EXECUTIVE SUMMARY: VIJAYAWADA WEATHER ANALYSIS & PREDICTION (2025)
+==============================================================================
+Location : Vijayawada, Andhra Pradesh, India (16.5062 N, 80.6480 E)
+Period   : 2025-01-01 to 2025-12-31 (365 verified daily records)
+Source   : Open-Meteo Historical Weather Archive API (8,760 hourly records)
+
+KEY MEASURED WEATHER RESULTS
+- Temperature : Mean 28.55 °C | Peak max 41.2 °C (2025-05-13) | Lowest min 16.8 °C (2025-12-12)
+- Monthly Temp: Hottest avg June (31.43 °C) | Coolest avg December (24.40 °C)
+- Humidity    : Mean 69.50% | Most humid October (82.86%) | Least humid June (61.73%)
+- Rainfall    : Annual total 1207.7 mm across 193 rainy days (>0 mm) and 172 dry days
+- Rain Extremes: Wettest month October (293.5 mm) | Wettest day 70.7 mm (2025-08-13) | Driest January (0.0 mm)
+- Wind        : Mean 8.89 km/h | Windiest month July (12.69 km/h) | Peak day 24.48 km/h (2025-10-28) | Circular mean dir 170.81°
+
+STATISTICAL & CORRELATION HIGHLIGHTS (CORRELATION != CAUSATION)
+- Humidity vs Daily Rainfall : Pearson r = +0.5413 | Spearman rho = +0.6488
+- Temperature vs Humidity    : Pearson r = -0.4339 (Max Temp vs Humidity r = -0.6233)
+- Min Temp vs Wind Speed     : Pearson r = +0.4032
+
+MACHINE LEARNING SUMMARY (LEAKAGE-FREE CHRONOLOGICAL 80/20 SPLIT)
+- Split       : 292 train days (Jan 1-Oct 19) | 73 test days (Oct 20-Dec 31)
+- Best RMSE   : Decision Tree Regressor (Test RMSE = 1.4824 °C, Test MAE = 1.2165 °C, Test R² = -0.0039)
+- Best MAE    : Random Forest Regressor (Test MAE = 1.1718 °C)
+- Worst Model : Linear Regression (Test RMSE = 1.8320 °C, Test R² = -0.5332)
+- Warning     : Single-year data lacks prior Nov-Dec training examples and does NOT
+                establish reliable long-term or operational weather forecasting ability.
+==============================================================================

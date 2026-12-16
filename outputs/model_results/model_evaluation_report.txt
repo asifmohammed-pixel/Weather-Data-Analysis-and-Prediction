@@ -1,0 +1,60 @@
+==============================================================================
+MACHINE LEARNING MODEL EVALUATION REPORT (STAGE 6)
+Location: Vijayawada, Andhra Pradesh, India (2025 Daily Weather Data)
+==============================================================================
+
+1. PREDICTION OBJECTIVE & FEATURE SELECTION (TARGET LEAKAGE CHECK)
+   - Target Variable  : temperature (daily average temperature in °C)
+   - Excluded Columns : ['max_temperature', 'min_temperature'] (excluded because both are computed from
+                        the exact same day's hourly temperatures as the target -> leakage).
+   - Selected Features: ['humidity', 'daily_rainfall', 'wind_speed', 'wind_dir_sin', 'wind_dir_cos', 'month_sin', 'month_cos']
+     * humidity, daily_rainfall, wind_speed: non-temperature daily atmospheric variables.
+     * wind_dir_sin, wind_dir_cos: circular encoding of wind_direction (0° = 360°).
+     * month_sin, month_cos: cyclical calendar encoding derived from date_time.
+
+2. CHRONOLOGICAL TRAIN-TEST SPLIT (80% / 20%, NO SHUFFLING)
+   - Training Records : 292 days (2025-01-01 to 2025-10-19)
+   - Testing Records  : 73 days (2025-10-20 to 2025-12-31)
+   - Leakage Guard    : StandardScaler for Linear Regression was fit strictly on X_train.
+
+3. MODEL CONFIGURATIONS (random_state=42)
+   - Linear Regression       : Pipeline(StandardScaler -> LinearRegression)
+   - Decision Tree Regressor : max_depth=5, min_samples_leaf=5, random_state=42
+   - Random Forest Regressor : n_estimators=200, max_depth=6, min_samples_leaf=3, random_state=42
+
+4. MODEL PERFORMANCE COMPARISON
+                  model  train_mae  train_rmse  train_r2  test_mae  test_mse  test_rmse  test_r2
+Decision Tree Regressor     0.5486      0.7366    0.8999    1.2165    2.1975     1.4824  -0.0039
+Random Forest Regressor     0.3524      0.4606    0.9609    1.1718    2.3254     1.5249  -0.0624
+      Linear Regression     0.8915      1.0875    0.7818    1.6034    3.3561     1.8320  -0.5332
+
+5. WHAT THE EVALUATION METRICS MEAN (IN SIMPLE LANGUAGE)
+   - MAE (Mean Absolute Error): Average size of prediction error in °C, ignoring +/- sign.
+     For our best RMSE model (Decision Tree Regressor), predictions differed from actual temperatures by
+     1.22 °C on average across the 73 test days.
+   - MSE (Mean Squared Error): Average of squared errors; penalizes large errors heavily.
+   - RMSE (Root Mean Squared Error): Square root of MSE (back in °C). Our best RMSE was
+     1.48 °C, which is larger than MAE when occasional bigger errors occur.
+   - R² Score: Explains how much variation in test temperature the model captures compared
+     to simply predicting the test set's average temperature (1.0 is perfect; 0.0 equals
+     predicting the mean; negative means worse than predicting the test mean).
+
+6. INTERPRETATION OF RESULTS
+   - Best Performing Model (by Test RMSE & R²): Decision Tree Regressor
+     (Test MAE = 1.2165 °C, Test RMSE = 1.4824 °C, Test R² = -0.0039)
+   - Worst Performing Model (by Test RMSE & R²): Linear Regression
+     (Test MAE = 1.6034 °C, Test RMSE = 1.8320 °C, Test R² = -0.5332)
+   - Observation: While all three models fit the training period well (Train R² = 0.78 to 0.96),
+     test R² scores on Oct 20–Dec 31 are near or below zero even though MAE is ~1.17–1.60 °C.
+     Why? First, the training set (Jan 1–Oct 19) contains zero November or December days.
+     Second, late-autumn/early-winter cooling in Nov–Dec has relatively small variance, so
+     even small seasonal shift errors produce negative R² against the test-window mean.
+
+7. IMPORTANT LIMITATIONS & FORECASTING WARNING
+   - WARNING: Historical weather data from a single year (365 days in 2025) does NOT
+     establish reliable long-term or future weather forecasting ability.
+   - Models trained only on Jan–Oct of one year cannot learn multi-year Nov–Dec climate cycles,
+     ENSO/monsoon variability, or multi-day atmospheric dynamics.
+   - Therefore, these models demonstrate leakage-free regression workflow and diagnostics,
+     not operational weather forecasting accuracy.
+==============================================================================
